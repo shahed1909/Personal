@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.personal_zeta_two_11.twa",
+      "sha256_cert_fingerprints": [
+        "36:4D:ED:35:18:7D:9B:A1:47:B9:08:72:74:EC:B0:E3:2B:97:67:7C:BB:20:F2:79:E8:83:40:7A:54:C8:7F:2E"
+      ]
+    }
+  }
+]
