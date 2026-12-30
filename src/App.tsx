@@ -4,6 +4,8 @@ import { Activity, ArrowRight, BadgeCheck, BarChart3, Bell, ChevronDown, Chevron
 import { supabase } from './lib/supabase';
 import { loadAdminOrders, loadCustomerOrders, loadNotifications, loadProducts, loadReviews, type Notification, type OrderStatus, type Product, type Review, type StoreOrder, paymentOf } from './lib/data';
 import { downloadOrdersCsv } from './lib/csv';
+import NoticeBanner from './components/NoticeBanner';
+import AdminNotices from './pages/AdminNotices';
 
 type User = { id: string; email?: string; app_metadata?: Record<string, unknown> };
 const money = (n: number) => `৳${Number(n || 0).toLocaleString('en-BD')}`;
@@ -27,7 +29,9 @@ function App() {
   }, []);
   return <div className="app-shell"><div className="custom-cursor" aria-hidden="true"/><div className="cosmic-backdrop" aria-hidden="true"><div className="cosmic-starfield"/><div className="cosmic-nebula cosmic-nebula-cyan"/><div className="cosmic-nebula cosmic-nebula-gold"/><div className="black-hole-scene"><div className="black-hole-disk"/><div className="black-hole-lens"/><div className="black-hole-core"/></div></div><SiteHeader user={user} />
     {dbError && <div className="setup-banner" role="status"><span>{dbError}</span></div>}
+    <NoticeBanner />
     <Routes>
+  
       <Route path="/" element={<Home products={products} />} />
       <Route path="/packages" element={<Catalog products={products} category="diamonds" />} />
       <Route path="/weekly-membership" element={<Catalog products={products} category="weekly" />} />
@@ -39,6 +43,7 @@ function App() {
       <Route path="/track" element={<Track user={user} />} />
       <Route path="/dashboard" element={<CustomerDashboard user={user} ready={sessionReady} />} />
       <Route path="/profile" element={<ProfilePage user={user} ready={sessionReady} />} />
+      <Route path="/admin/notices" element={<AdminNotices user={user} ready={sessionReady} />} />
       <Route path="/admin" element={<AdminDashboard user={user} ready={sessionReady} />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/policies/:slug" element={<Policy />} />
