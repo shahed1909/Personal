@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export type ProductCategory = 'diamonds' | 'weekly' | 'monthly';
+export type ProductCategory = 'diamonds' | 'weekly' | 'monthly' | 'weekly_lite' | 'levelup';
 export type Product = {
   id: string;
   slug: string;
@@ -45,7 +45,7 @@ export async function loadProducts(): Promise<Product[]> {
   if (error || !data?.length) return demoProducts;
   return data.map((row: Record<string, unknown>) => {
     const raw = String(row.category ?? '').toLowerCase();
-    const category: ProductCategory = raw.includes('week') ? 'weekly' : raw.includes('month') ? 'monthly' : 'diamonds';
+    const category: ProductCategory = raw.includes('lite') ? 'weekly_lite' : raw.includes('level') ? 'levelup' : raw.includes('week') ? 'weekly' : raw.includes('month') ? 'monthly' : 'diamonds';
     return { ...row, category } as unknown as Product;
   });
 }
