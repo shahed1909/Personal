@@ -1,0 +1,24 @@
+/* Bangla text breaks apart with letter spacing */
+.app-shell *{letter-spacing:0!important}
+.eyebrow{font-size:11px}
+.offer{padding-top:14px}
+.offer-window{overflow:hidden;border-radius:14px;border:1px solid var(--line)}
+.offer-track{display:flex;transition:transform .5s ease}
+.offer-slide{flex:0 0 100%;min-height:150px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;background:linear-gradient(120deg,#0f2a44,#0b1420 60%,#2a2010);background-size:cover;background-position:center;color:#fff}
+.offer-slide strong{font-size:19px;line-height:1.35}
+.offer-slide span{font-size:13px;color:#c5d3de}
+.offer-dots{display:flex;justify-content:center;gap:7px;padding-top:9px}
+.offer-dots button{width:8px;height:8px;padding:0;border:0;border-radius:9px;background:#3b4b59;cursor:pointer}
+.offer-dots button.on{width:22px;background:var(--gold)}
+.tutorial-video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-bottom:18px}
+.tutorial-steps{padding-left:22px;display:grid;gap:14px;margin:18px 0 24px}
+.tutorial-steps p{margin:4px 0 0;color:#91a1ad;font-size:14px;line-height:1.6}
+.bottom-nav{display:none}
+@media (max-width:760px){
+  .bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;background:#0b121b;border-top:2px solid var(--gold);border-radius:18px 18px 0 0;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#8b9caa;font-size:11px;text-decoration:none}
+  .bottom-nav a svg{width:21px;height:21px}
+  .bottom-nav a.active{color:var(--gold)}
+  .app-shell{padding-bottom:76px}
+  #fab{bottom:calc(86px + env(safe-area-inset-bottom))}
+}
