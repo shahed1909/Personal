@@ -38,9 +38,8 @@
 .tile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#101a25;color:#e4edf3;text-decoration:none}
 .tile:active{transform:scale(.96)}
 .art-bg{background:radial-gradient(circle at 50% 36%,rgba(89,229,255,.34),rgba(89,229,255,.07) 40%,transparent 62%),linear-gradient(180deg,#112234,#080d14)}
-.tile-art{position:relative;aspect-ratio:3/4;overflow:hidden}
+.tile-art{position:relative;aspect-ratio:1;overflow:hidden}
 .tile-art svg{position:absolute;inset:0;width:100%;height:100%}
-.art-brand{position:absolute;top:5px;left:6px;font:700 7px/1 var(--display);font-style:normal;letter-spacing:.06em;color:#59e5ff}
 .art-title{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;padding:14px 3px 7px;background:linear-gradient(transparent,rgba(8,13,20,.94) 55%);text-align:center}
 .art-title b{font-size:19px;line-height:1.25;color:#ffd76a;text-shadow:-1px -1px 0 #3b2503,1px -1px 0 #3b2503,-1px 1px 0 #3b2503,1px 1px 0 #3b2503,0 3px 6px #000}
 .art-title small{font-size:15px;line-height:1.25;font-weight:800;color:#fff;text-shadow:0 2px 4px #000,0 0 8px #000}
@@ -73,3 +72,25 @@
 .add-product h3{margin:0;font-size:16px}
 .add-product label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
 .add-product input,.add-product select{width:100%;height:44px;padding:0 12px;font-size:15px;color:#e9f1f8;background:#0a121a;border:1px solid var(--line);border-radius:8px}
+.tiles .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:800px){.tiles .tile-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.art-heading{font-family:var(--display);font-weight:900;font-style:italic;stroke:#06101c;stroke-width:2.6px;paint-order:stroke;stroke-linejoin:round}
+.pack-banner{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:18px;border-radius:16px;border:1px solid rgba(89,229,255,.3);background:linear-gradient(120deg,#12294a,#0a111c)}
+.pack-thumb{position:relative;flex:0 0 76px;height:76px;border-radius:12px;overflow:hidden}
+.pack-thumb svg{width:100%;height:100%;display:block}
+.pack-banner h1{margin:0 0 8px;font-size:19px;line-height:1.3}
+.pack-banner p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.pack-banner p span{padding:4px 10px;border-radius:99px;border:1px solid rgba(155,188,207,.25);background:rgba(255,255,255,.05);font-size:11px}
+.pack-note{margin:0 0 20px;font-size:14px;line-height:1.7;color:#b9c8d3}
+.pack-step{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pack-step i{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--gold);color:#1a1204;font-style:normal;font-weight:800;font-size:18px}
+.pack-step h2{margin:0;font-size:17px}
+.pack-step small{color:var(--muted);font-size:12px}
+.pack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:800px){.pack-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pack{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;border:1px solid rgba(155,188,207,.2);background:rgba(19,31,42,.92);color:inherit;text-decoration:none}
+.pack b{text-align:center;font-size:14px;line-height:1.3}
+.pack strong{align-self:flex-end;color:var(--green);font-size:15px}
+.pack:active,a.pack:hover{border-color:var(--cyan)}
+.pack.sold{opacity:.55}
+.pack.sold strong{color:var(--gold);font-size:12px}
