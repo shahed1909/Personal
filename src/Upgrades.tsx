@@ -28,12 +28,22 @@ export function OfferSlider() {
   }, [index, slides.length]);
   return <section className="offer wrap" aria-label="অফার">
     <div className="offer-window"><div className="offer-track" style={{ transform: `translateX(-${index * 100}%)` }}>
-      {slides.map(s => <div className="offer-slide" key={s.id} style={s.image_url ? { backgroundImage: `linear-gradient(90deg,rgba(8,13,20,.85),rgba(8,13,20,.2)),url("${s.image_url}")` } : undefined}>
-        <strong>{s.title}</strong><span>{s.body}</span>
-        {s.cta_url && (s.cta_url.startsWith('/')
-          ? <Link className="button button-small" to={s.cta_url}>{s.cta_label || 'দেখুন'}</Link>
-          : /^https:\/\//.test(s.cta_url) && <a className="button button-small" href={s.cta_url} target="_blank" rel="noopener noreferrer">{s.cta_label || 'দেখুন'}</a>)}
-      </div>)}
+      {slides.map(s => {
+        const internal = !!s.cta_url && s.cta_url.startsWith('/');
+        const external = !!s.cta_url && /^https:\/\//.test(s.cta_url);
+        // A picture with no text of its own fills the slide, and the whole picture is the button.
+        if (s.image_url && !s.title && !s.body) {
+          const picture = <img src={s.image_url} alt="অফার" />;
+          return internal ? <Link key={s.id} className="offer-slide pic" to={s.cta_url!}>{picture}</Link>
+            : external ? <a key={s.id} className="offer-slide pic" href={s.cta_url!} target="_blank" rel="noopener noreferrer">{picture}</a>
+            : <div key={s.id} className="offer-slide pic">{picture}</div>;
+        }
+        return <div className="offer-slide" key={s.id} style={s.image_url ? { backgroundImage: `linear-gradient(90deg,rgba(8,13,20,.85),rgba(8,13,20,.2)),url("${s.image_url}")` } : undefined}>
+          <strong>{s.title}</strong><span>{s.body}</span>
+          {internal ? <Link className="button button-small" to={s.cta_url!}>{s.cta_label || 'দেখুন'}</Link>
+            : external && <a className="button button-small" href={s.cta_url!} target="_blank" rel="noopener noreferrer">{s.cta_label || 'দেখুন'}</a>}
+        </div>;
+      })}
     </div></div>
     <div className="offer-dots">{slides.map((s, i) => <button key={s.id} type="button" aria-label={`অফার ${i + 1}`} className={i === index ? 'on' : ''} onClick={() => setIndex(i)} />)}</div>
   </section>;

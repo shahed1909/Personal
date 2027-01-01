@@ -201,7 +201,91 @@ function BlockTool() {
   </form>;
 }
 
+type BannerRow = { id: string; title: string; image_url: string | null; cta_url: string | null; is_active: boolean; sort_order: number };
+const bannerLinks = [
+  ['', 'কোথাও যাবে না'], ['/packages', 'ডায়মন্ড প্যাকেজ'], ['/weekly-membership', 'উইকলি'], ['/monthly-membership', 'মান্থলি'],
+  ['/weekly-lite', 'উইকলি লাইট'], ['/level-up-pass', 'লেভেল আপ পাস'], ['/tutorial', 'টিউটোরিয়াল'], ['other', 'অন্য লিংক (https://)'],
+];
+
+// Phone photos are large, so shrink them before uploading.
+async function shrink(file: File): Promise<Blob> {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / image.width);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+  const paint = canvas.getContext('2d')!;
+  paint.fillStyle = '#080d14'; paint.fillRect(0, 0, canvas.width, canvas.height);
+  paint.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('ছবিটি পড়া যায়নি।')), 'image/jpeg', 0.85));
+}
+
+function BannerTool() {
+  const [list, setList] = useState<BannerRow[]>([]);
+  const [file, setFile] = useState<File | null>(null);
+  const [title, setTitle] = useState('');
+  const [link, setLink] = useState('/packages');
+  const [custom, setCustom] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const load = () => supabase.from('promo_banners').select('id,title,image_url,cta_url,is_active,sort_order').order('sort_order')
+    .then(({ data, error }) => { if (error) setNote(tooOld); else setList((data ?? []) as BannerRow[]); });
+  useEffect(() => { void load(); }, []);
+
+  async function add(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!file) { setNote('আগে একটি ছবি বাছুন।'); return; }
+    const url = link === 'other' ? custom.trim() : link;
+    if (link === 'other' && !url.startsWith('https://')) { setNote('লিংকটি https:// দিয়ে শুরু হতে হবে।'); return; }
+    setBusy(true); setNote('আপলোড হচ্ছে…');
+    try {
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const upload = await supabase.storage.from('banners').upload(path, await shrink(file), { contentType: 'image/jpeg' });
+      if (upload.error) throw upload.error;
+      const image_url = supabase.storage.from('banners').getPublicUrl(path).data.publicUrl;
+      const { error } = await supabase.from('promo_banners').insert({
+        title: title.trim(), body: '', cta_label: url ? 'দেখুন' : null, cta_url: url || null, image_url,
+        sort_order: list.reduce((max, b) => Math.max(max, b.sort_order), 0) + 1,
+      });
+      if (error) { await supabase.storage.from('banners').remove([path]); throw error; }
+      form.reset(); setFile(null); setTitle(''); setCustom(''); setNote('ব্যানার যোগ হয়েছে।'); await load();
+    } catch (err) {
+      const message = String((err as { message?: string }).message);
+      setNote(/bucket|row-level|relation/i.test(message) ? tooOld : message);
+    } finally { setBusy(false); }
+  }
+  async function toggle(b: BannerRow) {
+    const { error } = await supabase.from('promo_banners').update({ is_active: !b.is_active }).eq('id', b.id);
+    if (error) { setNote(error.message); return; }
+    await load();
+  }
+  async function remove(b: BannerRow) {
+    if (!window.confirm('এই ব্যানারটি মুছে ফেলবেন?')) return;
+    const { error } = await supabase.from('promo_banners').delete().eq('id', b.id);
+    if (error) { setNote(error.message); return; }
+    const path = b.image_url?.split('/object/public/banners/')[1];
+    if (path) await supabase.storage.from('banners').remove([path]);
+    setNote('ব্যানার মুছে ফেলা হয়েছে।'); await load();
+  }
+  return <form className="tool" onSubmit={add}>
+    <h3>অফার ব্যানার</h3>
+    <p className="tool-note">চওড়া ছবি দিন (যেমন ১২০০×৬০০)। অফারের লেখা ছবির ভেতরে থাকলে নিচের লেখার ঘর খালি রাখুন।</p>
+    <label>ছবি<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] ?? null)} /></label>
+    <label>ছবির ওপর লেখা (ঐচ্ছিক)<input value={title} maxLength={60} onChange={e => setTitle(e.target.value)} /></label>
+    <label>ব্যানারে চাপ দিলে যাবে<select value={link} onChange={e => setLink(e.target.value)}>{bannerLinks.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+    {link === 'other' && <label>লিংক<input value={custom} onChange={e => setCustom(e.target.value)} placeholder="https://" /></label>}
+    <button className="button" disabled={busy}>{busy ? 'অপেক্ষা করুন…' : 'ব্যানার যোগ করুন'}</button>
+    {note && <p className="tool-note">{note}</p>}
+    {list.map(b => <div key={b.id} className={`banner-row${b.is_active ? '' : ' hidden'}`}>
+      {b.image_url ? <img src={b.image_url} alt="" /> : <span className="banner-empty" />}
+      <span>{b.title || 'ছবির ব্যানার'}<small>{b.is_active ? 'দেখাচ্ছে' : 'লুকানো'}</small></span>
+      <button type="button" className="text-button" onClick={() => void toggle(b)}>{b.is_active ? 'লুকান' : 'দেখান'}</button>
+      <button type="button" className="text-button" onClick={() => void remove(b)}>মুছুন</button>
+    </div>)}
+  </form>;
+}
+
 export function StoreTools({ products }: { products: Item[] }) {
   const [reload, setReload] = useState(0);
-  return <div className="tools"><StatusTool /><ReportTool reload={reload} /><CostTool products={products} onSaved={() => setReload(n => n + 1)} /><NumberTool /><BlockTool /></div>;
+  return <div className="tools"><StatusTool /><BannerTool /><ReportTool reload={reload} /><CostTool products={products} onSaved={() => setReload(n => n + 1)} /><NumberTool /><BlockTool /></div>;
 }
