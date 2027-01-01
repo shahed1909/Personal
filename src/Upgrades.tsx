@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { House, PackageSearch, PlayCircle, RefreshCw, UserRound, X } from 'lucide-react';
 import { supabase } from './lib/supabase';
+import { payText, usePayNumbers } from './StoreTools';
 import './upgrades.css';
 
 type Banner = { id: string; title: string; body: string; cta_label: string | null; cta_url: string | null; image_url: string | null };
@@ -57,6 +58,7 @@ const steps = [
 ];
 
 export function TutorialPage() {
+  const pay = usePayNumbers();
   const [video, setVideo] = useState('');
   useEffect(() => {
     supabase.from('site_settings').select('value').eq('key', 'tutorial_video').maybeSingle().then(({ data }) => {
@@ -67,7 +69,7 @@ export function TutorialPage() {
   return <main className="page-main wrap">
     <h1>অর্ডার করার <em>নিয়ম</em></h1>
     {video && <iframe className="tutorial-video" src={`https://www.youtube-nocookie.com/embed/${video}`} title="টিউটোরিয়াল ভিডিও" allow="encrypted-media; picture-in-picture" allowFullScreen />}
-    <ol className="tutorial-steps">{steps.map(([title, text]) => <li key={title}><b>{title}</b><p>{text}</p></li>)}</ol>
+    <ol className="tutorial-steps">{steps.map(([title, text]) => <li key={title}><b>{title}</b><p>{text.replace('01616859151', payText(pay))}</p></li>)}</ol>
     <Link className="button" to="/packages">প্যাকেজ দেখুন</Link>
   </main>;
 }
