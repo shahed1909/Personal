@@ -5,4 +5,4 @@ Disallow: /admin
 Disallow: /checkout
 Disallow: /login
 Disallow: /register
-Sitemap: /sitemap.xml
+Sitemap: https://personal-zeta-two-11.vercel.app/sitemap.xml

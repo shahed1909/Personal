@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc></url><url><loc>/packages</loc></url><url><loc>/weekly-membership</loc></url><url><loc>/monthly-membership</loc></url><url><loc>/contact</loc></url>
-  <url><loc>/policies/terms</loc></url><url><loc>/policies/privacy</loc></url><url><loc>/policies/refund</loc></url><url><loc>/policies/delivery</loc></url><url><loc>/policies/payment</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/packages</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/weekly-membership</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/monthly-membership</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/weekly-lite</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/level-up-pass</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/tutorial</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/reviews</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/contact</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/policies/terms</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/policies/privacy</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/policies/refund</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/policies/delivery</loc></url>
+  <url><loc>https://personal-zeta-two-11.vercel.app/policies/payment</loc></url>
 </urlset>
