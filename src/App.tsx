@@ -1,3 +1,4 @@
+import { Background3D } from './Background3D';
 import { OrderCard, OrderRow, CopyText } from './OrderCard';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -30,7 +31,7 @@ function App() {
     loadProducts().then(rows => { setProducts(rows); setDbError(rows.length ? '' : 'The live catalog is currently empty. Please check back later.'); }).catch(() => { setProducts([]); setDbError('We could not load the live catalog. Please try again later; checkout is temporarily unavailable.'); });
     return () => subscription.unsubscribe();
   }, []);
-  return <div className="app-shell"><div className="custom-cursor" aria-hidden="true"/><div className="cosmic-backdrop" aria-hidden="true"><div className="cosmic-starfield"/><div className="cosmic-nebula cosmic-nebula-cyan"/><div className="cosmic-nebula cosmic-nebula-gold"/><div className="black-hole-scene"><div className="black-hole-disk"/><div className="black-hole-lens"/><div className="black-hole-core"/></div></div><SiteHeader user={user} />
+  return <div className="app-shell"><div className="custom-cursor" aria-hidden="true"/><Background3D/><SiteHeader user={user} />
     {dbError && <div className="setup-banner" role="status"><span>{dbError}</span></div>}
     <NoticeBar />
     <PageTitle/><StoreStatus/><Routes>

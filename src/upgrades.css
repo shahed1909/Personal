@@ -165,3 +165,8 @@
 .orders-panel.orders-cards{background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none;overflow:visible}
 .admin-orders .order-list{margin-top:14px}
 .track-card .order-card{margin-top:20px}
+
+/* Black background with floating 3D diamonds */
+:root{--bg:#030508;background:#030508}
+body{background:#030508}
+.bg-3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
